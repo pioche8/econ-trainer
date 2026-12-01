@@ -1065,7 +1065,7 @@ function renderQuestion() {
   let fb = "";
   if (a !== null) {
     const good = a === q.ans;
-    fb = `<div class="fb${good ? "" : " no"}"><b>${good ? "Right." : "Not quite. The answer is " + LET[q.ans] + ": " + esc(q.opts[q.ans]) + "."}</b> ${esc(q.why || "")}<p class="note">${esc(srcLine(q))}</p>${PACK ? `<p class="note"><a href="${PACK}" target="_blank" rel="noopener noreferrer">Revise it in your Study Pack, ${esc(u.pack)} (${esc(lab(q.unit))})</a></p>` : ""}</div><div class="gap"></div><button class="btn" type="button" id="qz-next">${QZ.i + 1 < QZ.list.length ? "Next question" : "See my score"}</button>`;
+    fb = `<div class="fb${good ? "" : " no"}"><b>${good ? "Right." : "Not quite. The answer is " + LET[q.ans] + ": " + esc(q.opts[q.ans]).replace(/[.!?]\s*$/, "") + "."}</b> ${esc(q.why || "")}<p class="note">${esc(srcLine(q))}</p>${PACK ? `<p class="note"><a href="${PACK}" target="_blank" rel="noopener noreferrer">Revise it in your Study Pack, ${esc(u.pack)} (${esc(lab(q.unit))})</a></p>` : ""}</div><div class="gap"></div><button class="btn" type="button" id="qz-next">${QZ.i + 1 < QZ.list.length ? "Next question" : "See my score"}</button>`;
   }
   box.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><span class="meta">Question ${QZ.i + 1} of ${QZ.list.length} · ${esc(lab(q.unit))} · ${q.pts} pts</span><span class="meta">${QZ.right} right so far</span></div><div class="prog" style="margin-top:8px"><i style="width:${100 * QZ.i / QZ.list.length}%"></i></div><p class="note" style="margin-top:10px">${esc(q.paper)} · Q${q.q} · ${esc(keyTxt(q))}</p><p class="qtext">${esc(q.stem)}</p><div class="opts">${opts}</div>${fb}</div>`;
 }
