@@ -153,6 +153,154 @@ section[hidden]{display:none}
 .mx{display:inline-grid;grid-template-columns:repeat(var(--c),auto);gap:3px 16px;padding:4px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;vertical-align:middle;justify-items:center;white-space:nowrap}
 .mx .hl{color:var(--vi);font-weight:700}
 .opt .ot .mx{font-size:13px}
+/* step-by-step pictures: beside the steps (sticky) on wide screens, inside the open step on narrow ones */
+.spgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:22px;align-items:start}
+.spgrid.solo{grid-template-columns:minmax(0,1fr)}
+.spside{position:sticky;top:62px;max-height:calc(100vh - 74px);overflow:auto;overscroll-behavior:contain;margin-top:16px;border-radius:14px}
+.svb-in{display:none;margin:12px 0;max-width:600px}
+@media(max-width:1100px){.spgrid{display:block}.spside{display:none}.svb-in{display:block}}
+.svsvg.n{display:none}
+.svb{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px}
+.svh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px}
+.svt{font-size:14px;margin-right:2px}
+.svk{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:600;white-space:nowrap}
+.svk.h0{border-color:var(--ink)}
+.svk.h0.q{border-style:dashed;color:var(--ink2);border-color:var(--ink2)}
+.svk.est{border-color:var(--vi);color:var(--vi)}
+.svk.se{border-color:var(--gold2);color:var(--gold2)}
+.svk.ok{border-color:var(--vi);color:var(--vi);background:color-mix(in srgb,var(--vi) 13%,var(--card))}
+.svk.rej{border-color:var(--loss);color:var(--loss);background:color-mix(in srgb,var(--loss) 14%,var(--card))}
+.svblk+.svblk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.svsvg{display:block;width:100%;height:auto;margin:2px 0 0;overflow:visible}
+.svf{list-style:none;margin:8px 0 0;padding:0;font-size:14px;line-height:1.45}
+.svf li{padding:6px 0;border-top:1px solid var(--line)}
+.ve,.vt,.vk{color:var(--vi);font-weight:700}
+.vh{font-weight:700}
+.vs{color:var(--gold2);font-weight:700}
+.vr{color:var(--loss);font-weight:700}
+.vq{display:inline-block;min-width:1.5em;padding:0 5px;border:1.5px dashed var(--vi);border-radius:6px;color:var(--vi);font-weight:700;text-align:center;line-height:1.35;font-family:Inter,system-ui,sans-serif}
+.svv{margin-top:10px;padding:9px 12px;border-radius:10px;font-weight:700;font-size:15px;line-height:1.4}
+.svv.ok{background:color-mix(in srgb,var(--vi) 14%,var(--card));color:var(--vi)}
+.svv.rej{background:color-mix(in srgb,var(--loss) 15%,var(--card));color:var(--loss)}
+.sv-ax{stroke:var(--ink);stroke-width:1.5}
+.sv-tk{stroke:var(--ink2);stroke-width:1.2}
+.sv-tl{fill:var(--ink2);font-size:12px}
+.sv-tlb{fill:var(--ink);font-size:12.5px;font-weight:700}
+.sv-zt{fill:var(--ink2);font-size:13px;font-weight:700}
+.sv-zd{fill:var(--panel);stroke:var(--ink2);stroke-width:1.8}
+.sv-zl{stroke:var(--ink2);stroke-width:1.3;stroke-dasharray:2 4}
+.sv-flag{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.sv-flag.q{stroke:var(--ink2);stroke-dasharray:4 3}
+.sv-flagt{fill:var(--ink);font-size:13px;font-weight:700}
+.sv-pole{stroke:var(--ink);stroke-width:1.6}
+.sv-h0d{fill:var(--ink)}
+.sv-h0l{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 4;opacity:.5}
+.sv-el{stroke:var(--vi);stroke-width:1.3;stroke-dasharray:3 4;opacity:.55}
+.sv-est{fill:var(--vi);stroke:var(--panel);stroke-width:2.2}
+.sv-estt{fill:var(--vi);font-size:13.5px;font-weight:700}
+.sv-hop{fill:none;stroke:var(--gold2);stroke-width:2.3;stroke-linecap:round}
+.sv-hop.part{stroke-width:1.7;opacity:.8}
+.sv-hopn{fill:var(--gold2);font-size:11.5px;font-weight:700}
+.sv-br{stroke:var(--ink2);stroke-width:1.6}
+.sv-br.k,.sv-br.q{stroke:var(--vi)}
+.sv-br.q,.sv-br.x{stroke-dasharray:5 4}
+.sv-brt{fill:var(--ink2);font-size:12px;font-weight:600}
+.sv-brt.k,.sv-brt.q{fill:var(--vi)}
+.sv-band{fill:color-mix(in srgb,var(--vi) 18%,transparent)}
+.sv-out{fill:color-mix(in srgb,var(--loss) 20%,transparent)}
+.sv-curve{fill:none;stroke:var(--ink);stroke-width:2.2}
+.sv-tail{fill:color-mix(in srgb,var(--loss) 26%,transparent);stroke:var(--loss);stroke-width:1}
+.sv-tm{stroke:var(--vi);stroke-width:2.6}
+.sv-tm.r{stroke:var(--loss)}
+.sv-tml{fill:var(--vi);font-size:13.5px;font-weight:700}
+.sv-tml.r,.sv-rl{fill:var(--loss)}
+.sv-rl{font-size:12px;font-weight:700}
+.sv-pl{fill:var(--ink2);font-size:11.5px}
+.sv-ci{stroke:var(--vi);stroke-width:8;stroke-linecap:round}
+.sv-ci.r{stroke:var(--loss)}
+.sv-ci.n{stroke:var(--ink2);opacity:.55}
+.sv-ciq{stroke:var(--vi);stroke-width:2;stroke-dasharray:5 4}
+.sv-ciqt{fill:var(--vi);font-size:13px;font-weight:700}
+.svmap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 8px}
+.svmap .mg{display:flex;flex-direction:column;gap:3px}
+.svmap .xs{display:flex;gap:6px}
+.svmap .mar{padding-bottom:4px;color:var(--ink2);font-weight:700}
+.svmap .lab,.svsort .lab{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.svsort .lab{flex-basis:100%}
+.svc{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;white-space:nowrap}
+.svc.sh{border-color:var(--gold2);background:color-mix(in srgb,var(--gold) 18%,var(--card));font-weight:700}
+.svc.sy{font-weight:700}
+.svc.x{border-color:var(--vi);color:var(--vi);font-weight:700}
+.svc.q{border-style:dashed;color:var(--ink2);border-color:var(--ink2);font-weight:400}
+.svc .ar{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1}
+.svc .ar.z{color:var(--ink2);font-size:13px}
+.svres{margin:8px 0 0;font-size:14px}
+.svst{margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+.svcap{margin:8px 0 6px;font-size:13.5px;color:var(--ink2)}
+.svpool,.svsort>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.svsort{display:grid;gap:8px;margin-bottom:4px}
+.sveq,.svdet,.svline,.svsr{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:8px 0}
+.svgp{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.svgp .cap{font-size:11px;color:var(--ink2);white-space:nowrap}
+.sveq .op,.svline .op,.svsr .op{font-weight:700}
+.svmx{position:relative;display:inline-grid;grid-template-columns:repeat(var(--c),auto);gap:5px 14px;padding:5px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:9px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;white-space:nowrap}
+.svmx>span{position:relative;z-index:1;display:block;text-align:center;padding:2px 7px;border-radius:6px;background:var(--panel)}
+.svmx>span.x{color:var(--vi);font-weight:700}
+.svmx>span.b{color:var(--gold2);font-weight:700;background:color-mix(in srgb,var(--gold) 20%,var(--panel))}
+.svmx>span.bq,.svmx.q>span{color:var(--ink2);outline:1.5px dashed var(--line);outline-offset:-1px}
+.svmx>span.dp{background:color-mix(in srgb,var(--vi) 15%,var(--panel));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--vi) 55%,transparent)}
+.svmx>span.dm{background:color-mix(in srgb,var(--loss) 15%,var(--panel));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--loss) 55%,transparent)}
+.svmx.dg{grid-template-columns:repeat(var(--c),1fr);gap:14px 34px;padding:8px 10px}
+.svdg{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.svdg line{stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.svdg .p{stroke:var(--vi)}
+.svdg .m{stroke:var(--loss)}
+.svfx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:2}
+u.pp,u.pm{white-space:nowrap;text-decoration-line:underline;text-decoration-thickness:2.5px;text-underline-offset:5px}
+u.pp{text-decoration-color:var(--vi)}
+u.pm{text-decoration-color:var(--loss)}
+.svleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2)}
+.svleg i{font-style:normal}
+.svleg .p{color:var(--vi)}
+.svleg .m{color:var(--loss)}
+.svline,.svsr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+.svfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.svfr>span{padding:2px 6px;white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
+.svfr>span:first-child{border-bottom:1.6px solid var(--ink)}
+.sg{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 Inter,system-ui,sans-serif;margin-left:4px;flex:none}
+.sg.p{background:var(--vi);color:var(--bg)}
+.sg.m{background:var(--loss);color:var(--bg)}
+.sg.z{background:var(--ink2);color:var(--bg)}
+.sg.q{border:1.5px dashed var(--vi);color:var(--vi)}
+.svsr .xv{font-weight:700;color:var(--vi)}
+.svsr .xr{font-weight:700}
+.svsr .xrw{display:inline-flex;align-items:center;gap:8px}
+.svsr .res{font-family:Inter,system-ui,sans-serif;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.svsr .res b{font-size:16px;color:var(--vi)}
+.svterms .tr{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0}
+.svterms .bl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--gold2);margin-right:2px}
+.svterms .tm{position:relative;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+.svterms .tm.on{border-color:var(--gold2);background:color-mix(in srgb,var(--gold) 20%,var(--card));font-weight:700}
+.svterms .tm.off{opacity:.45}
+.svterms .tm.off::after{content:"";position:absolute;left:3px;right:3px;top:50%;border-top:1.6px solid var(--ink)}
+.svterms .res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:var(--gold2);margin-left:4px}
+/* phones: the narrow drawing, tighter matrices, long fractions may wrap (after the base rules so these win) */
+@media(max-width:560px){.svb-in .svsvg.w{display:none}.svb-in .svsvg.n{display:block}.spstep .svb-in{margin-inline:-8px}.svb-in .svb{padding:10px 10px 12px}
+.svmx,.svfx,.svline,.svsr,.svc{font-size:12.5px}.svfr>span{white-space:normal;text-align:center}.svmx{gap:5px 10px;padding:4px 6px}.svmx>span{padding:2px 5px}.svmx.dg{gap:12px 20px;padding:6px 7px}}
+@media(prefers-reduced-motion:no-preference){
+.sv-new{animation:svIn .45s cubic-bezier(.2,0,0,1) both}
+.sv-hop.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:svDraw .3s ease-out forwards}
+.sv-pop{animation:svPop .45s cubic-bezier(.2,0,0,1) both}
+.svmx>span.sl{animation:svSlide .55s cubic-bezier(.2,0,0,1) both}
+.svterms.nw .tm.off{animation:svFade .4s .2s ease-out both}
+.svterms.nw .tm.off::after{transform-origin:left center;animation:svStrike .4s .2s ease-out both}
+.svterms.nw .res{animation:svIn .4s .5s cubic-bezier(.2,0,0,1) both}}
+@keyframes svIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes svDraw{to{stroke-dashoffset:0}}
+@keyframes svSlide{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes svStrike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes svFade{from{opacity:1}to{opacity:.45}}
+@keyframes svPop{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
 .oq .qh .ptag{display:inline-block;margin-right:4px;padding:0 8px;border:1px solid var(--line);border-radius:999px;color:var(--vi);font-size:12px;font-weight:600;line-height:20px;vertical-align:1px}
 textarea{width:100%;min-height:110px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;line-height:1.5;margin:8px 0}
 .marks{margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
@@ -947,6 +1095,7 @@ const SP = (function () {
     return { t: 'c', opts: sh, ans: sh.indexOf(right) };
   }
   const e = s => esc(s);
+  const up = s => s.charAt(0).toUpperCase() + s.slice(1);
 
   /* ---------------- pictures ---------------- */
   function bell(t) {
@@ -964,43 +1113,43 @@ const SP = (function () {
     b += tx(Math.min(530, Math.max(110, X(tc))).toFixed(1), 18, 't = ' + f(t) + (off ? (t < 0 ? ' (far left)' : ' (far right)') : ''), rej ? 'g-ltl' : 'g-ltg', 'middle');
     return '<svg class="gsvg" viewBox="0 0 640 214" role="img" aria-label="Standard normal curve with the rejection regions beyond minus 2 and plus 2 shaded; the t-statistic ' + f(t) + ' is ' + (rej ? 'in a rejection region' : 'between minus 2 and 2') + '.">' + b + '</svg>';
   }
-  const ciPic = (est, se, h0, label) => (typeof PICS !== 'undefined' ? PICS.ci(Math.round(est * 1000) / 1000, se, h0, label) : '');
   const mx = (rows, hl) => '<span class="mx" style="--c:' + rows[0].length + '">' + rows.map(r => r.map((v, j) => '<span' + (hl === j ? ' class="hl"' : '') + '>' + e(v) + '</span>').join('')).join('') + '</span>';
   const vec = (v, hl) => mx(v.map(x => [x]), hl ? 0 : undefined);
   const eqn = (A, x, b, hlb) => '<span class="mxeq">' + mx(A) + '<span class="op">·</span>' + vec(x) + '<span class="op">=</span>' + vec(b, hlb) + '</span>';
 
   /* ---------------- hypothesis tests ---------------- */
   const THEORY = {
-    UIP: { unit: 'P14', reg: '(Eₜ₊₁ − Eₜ)/Eₜ = α + β·(Rₜ − R*ₜ) + εₜ₊₁', x: 'the interest rate differential R − R*', y: 'the % change in E (E = home currency per foreign currency)',
+    UIP: { nm: 'UIP', unit: 'P14', reg: '(Eₜ₊₁ − Eₜ)/Eₜ = α + β·(Rₜ − R*ₜ) + εₜ₊₁', x: 'the interest rate differential R − R*', y: 'the % change in E (E = home currency per foreign currency)',
       why: 'UIP says the expected depreciation equals the interest differential one for one: β = 1 and α = 0.', src: 'Method: Lecture 4 refresher, Part 14 tutorial exercise 5 (Chinn 2006) · task type: Mock Final 2026 §2, Mock Final 2025 §2, Mock Midterm 2024 §2.1' },
-    RPPP: { unit: 'P16', reg: '(Eₜ − Eₜ₋₁)/Eₜ₋₁ = α + β·(πₜ − π*ₜ) + εₜ', x: 'the inflation differential π − π*', y: 'the % change in E',
+    RPPP: { nm: 'relative PPP', unit: 'P16', reg: '(Eₜ − Eₜ₋₁)/Eₜ₋₁ = α + β·(πₜ − π*ₜ) + εₜ', x: 'the inflation differential π − π*', y: 'the % change in E',
       why: 'Relative PPP says the % change in E equals the inflation differential one for one: β = 1 and α = 0.', src: 'Method: PPP regression deck (Part 16), slide 6 · task type: Additional Exercises 1, Online Quiz 09, Case Study II' }
   };
   // draw an estimate and SE so that |t| is clearly on one side of 2
   function draw(h0, lo, hi, step, ses) {
     let b, se, t, g = 0;
-    do { b = DR.rng(lo, hi, step); se = pick(ses); t = (b - h0) / se; g++; } while ((Math.abs(Math.abs(t) - 2) < 0.15 || near(b, h0)) && g < 100);
+    do { b = DR.rng(lo, hi, step); se = pick(ses); t = (b - h0) / se; g++; } while ((Math.abs(Math.abs(t) - 2) < 0.15 || near(b, h0) || Math.abs(t) > 6) && g < 500);
     return { b, se, t, rej: Math.abs(t) > 2, lo: b - 2 * se, hi: b + 2 * se };
   }
   const hypOpts = (par, v) => choice('H0: ' + par + ' = ' + v + ' and Ha: ' + par + ' ≠ ' + v,
     ['H0: ' + par + ' ≠ ' + v + ' and Ha: ' + par + ' = ' + v, 'H0: ' + par + ' = ' + (v === '0' ? '1' : '0') + ' and Ha: ' + par + ' ≠ ' + (v === '0' ? '1' : '0'), 'H0: ' + par + ' = ' + v + ' and Ha: ' + par + ' > ' + v]);
   const decide = (r, t) => ({ h: 'Compare with the critical value', ask: 'Two-sided test at 95% with enough observations: the critical value is 2 (≈ 1.96). What do you decide?',
     q: choice(r ? 'Reject H0: |t| > 2' : 'Do not reject H0: |t| ≤ 2', [r ? 'Do not reject H0: |t| ≤ 2' : 'Reject H0: |t| > 2', r ? 'Accept Ha and prove the theory wrong' : 'Accept H0: the theory is proven']),
-    show: e('|t| = ' + f(Math.abs(t)) + (r ? ' > 2: t lies in a rejection region, so reject H0.' : ' ≤ 2: t lies between −2 and 2, so do not reject H0. Never say “accept”: the data are only consistent with H0.')), pic: bell(t) });
+    show: e('|t| = ' + f(Math.abs(t)) + (r ? ' > 2: t lies in a rejection region, so reject H0.' : ' ≤ 2: t lies between −2 and 2, so do not reject H0. Never say “accept”: the data are only consistent with H0.')) });
 
-  function slope(th) {
-    const T = THEORY[th], d = draw(1, -1.6, 2.4, 0.1, [0.05, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5]);
+  function slope(key) {
+    const T = THEORY[key], th = T.nm, d = draw(1, -1.6, 2.4, 0.1, [0.05, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5]);
     const inside = !d.rej;
     const concl = d.rej ? 'Reject H0: β = 1. β̂ is significantly different from 1, so the data are not in line with ' + th + '.'
       : 'Do not reject H0: β = 1 at 95%. The data are consistent with ' + th + ' (you never “accept” H0).';
-    return { kind: 'ht', unit: T.unit, title: th + ': test the slope', src: T.src,
+    return { kind: 'ht', unit: T.unit, title: up(th) + ': test the slope', src: T.src,
+      vd: { k: 'one', th, seq: ['hyp', 't', 'dec', 'ci', 'con'], T: [{ par: 'β', c: 1, b: d.b, se: d.se, t: d.t, lo: d.lo, hi: d.hi, rej: d.rej }] },
       prompt: e('You regress ' + T.y + ' on ' + T.x + ': ' + T.reg + '. Estimated slope β̂ = ' + f(d.b) + ' with standard error SE = ' + f(d.se) + '. Test ' + th + ' at the 95% level.'),
       steps: [
         { h: 'State the hypotheses', ask: e('What does ' + th + ' claim about β, and how do you write the test?'), q: hypOpts('β', '1'), show: e(T.why + ' The null hypothesis states the claimed value; the alternative is “different”, so the test is two-sided.') },
         { h: 'Compute the t-statistic', ask: e('t = (estimate − value under H0) / SE. Two decimals.'), q: { t: 'n', fields: [{ label: 't', ans: d.t, tol: 0.011 }] }, show: e('t = (' + f(d.b) + ' − 1) / ' + f(d.se) + ' = ' + f(d.t) + '. Subtract 1, not 0: a regression table’s own t Stat tests β = 0.') },
         decide(d.rej, d.t),
         { h: 'Check with the 95% confidence interval', ask: e('CI = β̂ ± 2·SE. Lower and upper bound?'), q: { t: 'n', fields: [{ label: 'lower bound', ans: d.lo, tol: 0.011 }, { label: 'upper bound', ans: d.hi, tol: 0.011 }] },
-          show: e('CI = ' + f(d.b) + ' ± 2·' + f(d.se) + ' = [' + f(d.lo) + ', ' + f(d.hi) + ']. The value under H0, 1, is ' + (inside ? 'inside' : 'outside') + ' the interval: the same verdict as the t-test.'), pic: ciPic(d.b, d.se, 1, 'Slope: estimate ' + f(d.b) + ', SE ' + f(d.se) + ', H0: β = 1') },
+          show: e('CI = ' + f(d.b) + ' ± 2·' + f(d.se) + ' = [' + f(d.lo) + ', ' + f(d.hi) + ']. The value under H0, 1, is ' + (inside ? 'inside' : 'outside') + ' the interval: the same verdict as the t-test.') },
         { h: 'Conclude in words', ask: 'Which sentence earns the marks?', q: choice(e(concl), d.rej
           ? [e('Do not reject H0: the data are in line with ' + th + '.'), e('Reject H0: β = 0, so ' + th + ' holds.'), e('Accept Ha: ' + th + ' is proven wrong for every country and period.')]
           : [e('Accept H0: ' + th + ' is proven.'), e('Reject H0: β̂ differs from 1, so ' + th + ' fails.'), e('Without the p-value we cannot conclude.')]), show: e(concl + ' A full answer also tests α = 0; rejecting either H0 is enough to reject ' + th + '.') }
@@ -1008,51 +1157,54 @@ const SP = (function () {
       end: e('β̂ = ' + f(d.b) + ', SE = ' + f(d.se) + ': t = ' + f(d.t) + ', CI [' + f(d.lo) + ', ' + f(d.hi) + '] → ' + (d.rej ? 'reject' : 'do not reject') + ' H0: β = 1.') };
   }
 
-  function intercept(th) {
-    const T = THEORY[th], d = draw(0, -0.6, 0.6, 0.02, [0.02, 0.05, 0.1, 0.2]);
+  function intercept(key) {
+    const T = THEORY[key], th = T.nm, d = draw(0, -0.6, 0.6, 0.02, [0.02, 0.05, 0.1, 0.2]);
     const concl = d.rej ? 'Reject H0: α = 0. There is a systematic change in E that the differential does not explain, so the data are not in line with ' + th + '.'
       : 'Do not reject H0: α = 0 at 95%. The intercept is consistent with ' + th + '.';
-    return { kind: 'ht', unit: T.unit, title: th + ': test the intercept', src: T.src,
+    return { kind: 'ht', unit: T.unit, title: up(th) + ': test the intercept', src: T.src,
+      vd: { k: 'one', th, seq: ['hyp', 't', 'dec', 'ci', 'con'], T: [{ par: 'α', c: 0, b: d.b, se: d.se, t: d.t, lo: d.lo, hi: d.hi, rej: d.rej }] },
       prompt: e('Same regression, ' + T.reg + '. Estimated intercept α̂ = ' + f(d.b) + ' with SE = ' + f(d.se) + '. Test the intercept at 95%.'),
       steps: [
         { h: 'State the hypotheses', ask: e('What does ' + th + ' claim about α?'), q: hypOpts('α', '0'), show: e(T.why + ' For the intercept the claimed value is 0.') },
         { h: 'Compute the t-statistic', ask: 't = (estimate − value under H0) / SE. Two decimals.', q: { t: 'n', fields: [{ label: 't', ans: d.t, tol: 0.011 }] }, show: e('t = (' + f(d.b) + ' − 0) / ' + f(d.se) + ' = ' + f(d.t) + '. Here the t Stat printed by Excel is the right one, because it always tests “coefficient = 0”.') },
         decide(d.rej, d.t),
         { h: 'Check with the 95% confidence interval', ask: 'CI = α̂ ± 2·SE. Lower and upper bound?', q: { t: 'n', fields: [{ label: 'lower bound', ans: d.lo, tol: 0.011 }, { label: 'upper bound', ans: d.hi, tol: 0.011 }] },
-          show: e('CI = [' + f(d.lo) + ', ' + f(d.hi) + ']: 0 is ' + (d.rej ? 'outside' : 'inside') + ' the interval.'), pic: ciPic(d.b, d.se, 0, 'Intercept: estimate ' + f(d.b) + ', SE ' + f(d.se) + ', H0: α = 0') },
+          show: e('CI = [' + f(d.lo) + ', ' + f(d.hi) + ']: 0 is ' + (d.rej ? 'outside' : 'inside') + ' the interval.') },
         { h: 'Conclude in words', ask: 'Which sentence earns the marks?', q: choice(e(concl), d.rej ? [e('Do not reject H0: α = 0.'), e('Accept Ha: ' + th + ' is proven wrong.'), e('Reject H0: α = 1.')] : [e('Accept H0: α is exactly 0.'), e('Reject H0: α̂ is not exactly zero.'), e('Reject H0: α = 0 because α̂ is positive.')]), show: e(concl) }
       ],
       end: e('α̂ = ' + f(d.b) + ', SE = ' + f(d.se) + ': t = ' + f(d.t) + ' → ' + (d.rej ? 'reject' : 'do not reject') + ' H0: α = 0.') };
   }
 
-  function excel(th) {
-    const T = THEORY[th], A = draw(0, -0.5, 0.5, 0.02, [0.02, 0.05, 0.1, 0.2]), B = draw(1, -1.2, 2.2, 0.1, [0.1, 0.2, 0.25, 0.3, 0.4, 0.5]);
+  function excel(key) {
+    const T = THEORY[key], th = T.nm, A = draw(0, -0.5, 0.5, 0.02, [0.02, 0.05, 0.1, 0.2]), B = draw(1, -1.2, 2.2, 0.1, [0.2, 0.25, 0.3, 0.4, 0.5]);
     const tA = A.b / A.se, tB0 = B.b / B.se;
     const row = (n, c, se, t, lo, hi) => '<tr><td>' + n + '</td><td>' + f(c) + '</td><td>' + f(se) + '</td><td>' + f(t) + '</td><td>' + f(lo) + '</td><td>' + f(hi) + '</td></tr>';
     const table = '<table class="sptab"><thead><tr><th></th><th>Coefficient</th><th>SE</th><th>t Stat</th><th>Lower 95%</th><th>Upper 95%</th></tr></thead><tbody>' +
-      row('Intercept', A.b, A.se, tA, A.lo, A.hi) + row(th === 'UIP' ? 'R − R*' : 'π − π*', B.b, B.se, tB0, B.lo, B.hi) + '</tbody></table>';
+      row('Intercept', A.b, A.se, tA, A.lo, A.hi) + row(key === 'UIP' ? 'R − R*' : 'π − π*', B.b, B.se, tB0, B.lo, B.hi) + '</tbody></table>';
     const holds = !A.rej && !B.rej;
     const concl = holds ? 'Neither H0 is rejected: the data are consistent with ' + th + '.' : 'At least one H0 is rejected (' + [A.rej ? 'α = 0' : null, B.rej ? 'β = 1' : null].filter(Boolean).join(' and ') + '), and one is enough: the data are not in line with ' + th + '.';
-    return { kind: 'ht', unit: T.unit, title: th + ': read an Excel table', src: 'Task type: Part 14 tutorial exercise 5 (official solution), Additional Exercises 1 · Study Guide: interpret a regression, do not run one',
+    return { kind: 'ht', unit: T.unit, title: up(th) + ': read an Excel table', src: 'Task type: Part 14 tutorial exercise 5 (official solution), Additional Exercises 1 · Study Guide: interpret a regression, do not run one',
+      vd: { k: 'excel', th, holds, seq: ['which', 'ta', 'tb', 'db', 'con'], T: [{ par: 'α', c: 0, b: A.b, se: A.se, t: tA, lo: A.lo, hi: A.hi, rej: A.rej }, { par: 'β', c: 1, b: B.b, se: B.se, t: B.t, t0: tB0, lo: B.lo, hi: B.hi, rej: B.rej }] },
       prompt: e('Excel output for ' + T.reg + ' (t Stat and the bounds are computed as Excel does, with 2 ≈ 1.96):') + table,
       steps: [
         { h: 'Which t Stat can you use as printed?', ask: 'Excel’s t Stat = coefficient / standard error.', q: choice('Only the intercept’s: Excel tests “coefficient = 0”, which is H0 for α but not for β (H0: β = 1).', ['Both: Excel always tests what the theory claims.', 'Only the slope’s: the intercept does not matter.', 'Neither: you need the p-values.']), show: e('Excel’s t Stat always refers to H0: coefficient = 0. That is the right test for α (H0: α = 0) but not for β, where ' + th + ' claims β = 1.') },
         { h: 'Test H0: α = 0', ask: e('Use the printed t Stat of the intercept, t = ' + f(tA) + '.'), q: choice(A.rej ? 'Reject H0: α = 0 (|t| > 2)' : 'Do not reject H0: α = 0 (|t| ≤ 2)', [A.rej ? 'Do not reject H0: α = 0 (|t| ≤ 2)' : 'Reject H0: α = 0 (|t| > 2)']), show: e('|t| = ' + f(Math.abs(tA)) + (A.rej ? ' > 2: reject H0: α = 0. Equally, 0 lies outside [' + f(A.lo) + ', ' + f(A.hi) + '].' : ' ≤ 2: do not reject H0: α = 0. Equally, 0 lies inside [' + f(A.lo) + ', ' + f(A.hi) + '].')) },
-        { h: 'Recompute t for H0: β = 1', ask: 't = (β̂ − 1) / SE. Two decimals.', q: { t: 'n', fields: [{ label: 't for H0: β = 1', ans: B.t, tol: 0.011 }] }, show: e('t = (' + f(B.b) + ' − 1) / ' + f(B.se) + ' = ' + f(B.t) + ', not the printed ' + f(tB0) + ' (which tests β = 0).'), pic: bell(B.t) },
-        { h: 'Decide on H0: β = 1', ask: 'Use your t or the interval in the table.', q: choice(B.rej ? 'Reject H0: β = 1' : 'Do not reject H0: β = 1', [B.rej ? 'Do not reject H0: β = 1' : 'Reject H0: β = 1']), show: e('|t| = ' + f(Math.abs(B.t)) + (B.rej ? ' > 2, and 1 lies outside' : ' ≤ 2, and 1 lies inside') + ' the interval [' + f(B.lo) + ', ' + f(B.hi) + '].'), pic: ciPic(B.b, B.se, 1, 'Slope: estimate ' + f(B.b) + ', SE ' + f(B.se) + ', H0: β = 1') },
+        { h: 'Recompute t for H0: β = 1', ask: 't = (β̂ − 1) / SE. Two decimals.', q: { t: 'n', fields: [{ label: 't for H0: β = 1', ans: B.t, tol: 0.011 }] }, show: e('t = (' + f(B.b) + ' − 1) / ' + f(B.se) + ' = ' + f(B.t) + ', not the printed ' + f(tB0) + ' (which tests β = 0).') },
+        { h: 'Decide on H0: β = 1', ask: 'Use your t or the interval in the table.', q: choice(B.rej ? 'Reject H0: β = 1' : 'Do not reject H0: β = 1', [B.rej ? 'Do not reject H0: β = 1' : 'Reject H0: β = 1']), show: e('|t| = ' + f(Math.abs(B.t)) + (B.rej ? ' > 2, and 1 lies outside' : ' ≤ 2, and 1 lies inside') + ' the interval [' + f(B.lo) + ', ' + f(B.hi) + '].') },
         { h: 'Conclude in words', ask: e('Does the table support ' + th + '?'), q: choice(e(concl), holds ? [e('No: β̂ is not exactly 1.'), e('Yes: ' + th + ' is proven.'), e('No: the printed t Stat of the slope is ' + (Math.abs(tB0) > 2 ? 'large' : 'small') + '.')] : [e('Yes: the printed t Stat of the slope is ' + (Math.abs(tB0) > 2 ? 'above 2' : 'small') + '.'), e('Yes: one test is enough to accept the theory.'), e('We cannot say without the p-values.')]), show: e(concl) }
       ],
       end: e('α: t = ' + f(tA) + ' → ' + (A.rej ? 'reject' : 'do not reject') + ' · β: t = ' + f(B.t) + ' → ' + (B.rej ? 'reject' : 'do not reject') + ' · ' + (holds ? 'consistent with ' : 'not in line with ') + th + '.') };
   }
 
-  function ciOnly(th) {
-    const T = THEORY[th], A = draw(0, -0.5, 0.5, 0.02, [0.02, 0.05, 0.1, 0.2]), B = draw(1, -1.4, 2.2, 0.1, [0.1, 0.2, 0.25, 0.3, 0.5]);
+  function ciOnly(key) {
+    const T = THEORY[key], th = T.nm, A = draw(0, -0.5, 0.5, 0.02, [0.02, 0.05, 0.1, 0.2]), B = draw(1, -1.4, 2.2, 0.1, [0.2, 0.25, 0.3, 0.4, 0.5]);
     const holds = !A.rej && !B.rej, rel = B.lo > 0 || B.hi < 0;
-    return { kind: 'ht', unit: T.unit, title: th + ': decide from the confidence intervals', src: 'Task type: Additional Exercises 1 (ITL/DEM table), Mock Final 2025 §2.1, Online Quiz 09 Q6–7',
+    return { kind: 'ht', unit: T.unit, title: up(th) + ': decide from the confidence intervals', src: 'Task type: Additional Exercises 1 (ITL/DEM table), Mock Final 2025 §2.1, Online Quiz 09 Q6–7',
+      vd: { k: 'ci', th, holds, rel, seq: ['ca', 'cb', 'rel', 'con'], T: [{ par: 'α', c: 0, b: A.b, se: A.se, t: A.t, lo: A.lo, hi: A.hi, rej: A.rej }, { par: 'β', c: 1, b: B.b, se: B.se, t: B.t, lo: B.lo, hi: B.hi, rej: B.rej }] },
       prompt: e('A ' + th + ' regression (' + T.reg + ') reports 95% confidence intervals: intercept [' + f(A.lo) + ', ' + f(A.hi) + '], slope [' + f(B.lo) + ', ' + f(B.hi) + '].'),
       steps: [
-        { h: 'H0: α = 0', ask: 'Is the claimed value inside the interval?', q: choice(A.rej ? 'Reject H0: 0 lies outside the interval' : 'Do not reject H0: 0 lies inside the interval', [A.rej ? 'Do not reject H0: 0 lies inside the interval' : 'Reject H0: 0 lies outside the interval', 'Accept H0: α̂ is close to 0']), show: e('0 is ' + (A.rej ? 'outside' : 'inside') + ' [' + f(A.lo) + ', ' + f(A.hi) + ']: ' + (A.rej ? 'reject' : 'do not reject') + ' H0: α = 0.'), pic: ciPic(A.b, A.se, 0, 'Intercept: CI [' + f(A.lo) + ', ' + f(A.hi) + '], H0: α = 0') },
-        { h: 'H0: β = 1', ask: 'Same question for the slope.', q: choice(B.rej ? 'Reject H0: 1 lies outside the interval' : 'Do not reject H0: 1 lies inside the interval', [B.rej ? 'Do not reject H0: 1 lies inside the interval' : 'Reject H0: 1 lies outside the interval', 'We need the t-statistic first']), show: e('1 is ' + (B.rej ? 'outside' : 'inside') + ' [' + f(B.lo) + ', ' + f(B.hi) + ']: ' + (B.rej ? 'reject' : 'do not reject') + ' H0: β = 1. The interval and the t-test always agree.'), pic: ciPic(B.b, B.se, 1, 'Slope: CI [' + f(B.lo) + ', ' + f(B.hi) + '], H0: β = 1') },
+        { h: 'H0: α = 0', ask: 'Is the claimed value inside the interval?', q: choice(A.rej ? 'Reject H0: 0 lies outside the interval' : 'Do not reject H0: 0 lies inside the interval', [A.rej ? 'Do not reject H0: 0 lies inside the interval' : 'Reject H0: 0 lies outside the interval', 'Accept H0: α̂ is close to 0']), show: e('0 is ' + (A.rej ? 'outside' : 'inside') + ' [' + f(A.lo) + ', ' + f(A.hi) + ']: ' + (A.rej ? 'reject' : 'do not reject') + ' H0: α = 0.') },
+        { h: 'H0: β = 1', ask: 'Same question for the slope.', q: choice(B.rej ? 'Reject H0: 1 lies outside the interval' : 'Do not reject H0: 1 lies inside the interval', [B.rej ? 'Do not reject H0: 1 lies inside the interval' : 'Reject H0: 1 lies outside the interval', 'We need the t-statistic first']), show: e('1 is ' + (B.rej ? 'outside' : 'inside') + ' [' + f(B.lo) + ', ' + f(B.hi) + ']: ' + (B.rej ? 'reject' : 'do not reject') + ' H0: β = 1. The interval and the t-test always agree.') },
         { h: 'Any relationship at all?', ask: 'Is the slope significantly different from 0?', q: choice(rel ? 'Yes: 0 lies outside the slope’s interval' : 'No: 0 lies inside the slope’s interval', [rel ? 'No: 0 lies inside the slope’s interval' : 'Yes: 0 lies outside the slope’s interval']), show: e('The slope’s interval [' + f(B.lo) + ', ' + f(B.hi) + '] ' + (rel ? 'excludes 0: the differential does move E, ' + (B.rej ? 'just not one for one.' : 'and one for one cannot be rejected.') : 'includes 0: we cannot even reject “no relationship”.')) },
         { h: 'Conclude in words', ask: e('Is the evidence in line with ' + th + '?'), q: choice(e(holds ? 'Yes: neither H0: α = 0 nor H0: β = 1 is rejected, so the data are consistent with ' + th + '.' : 'No: rejecting ' + (A.rej && B.rej ? 'both hypotheses' : A.rej ? 'H0: α = 0' : 'H0: β = 1') + ' is enough to reject ' + th + '.'), holds ? [e('No: the intervals are wide.'), e('Yes: ' + th + ' is proven for every period.')] : [e('Yes: one of the two hypotheses survives.'), e('Yes: the intervals overlap with the theory.')]), show: e(th + ' needs α = 0 and β = 1 together.') }
       ],
@@ -1074,6 +1226,7 @@ const SP = (function () {
     const concl = d.rej ? 'Reject H0: β = ' + f(mv) + '. The estimate is significantly different from what the model predicts, so the data do not support the model here.'
       : 'Do not reject H0: β = ' + f(mv) + '. The data are consistent with the model’s prediction.';
     return { kind: 'ht', unit: M.unit, title: 'Test a model’s prediction', src: M.src,
+      vd: { k: 'one', th: null, mtxt: M.mtxt, seq: ['mod', 'hyp', 't', 'dec', 'con'], T: [{ par: 'β', c: mv, b: d.b, se: d.se, t: d.t, lo: d.lo, hi: d.hi, rej: d.rej }] },
       prompt: e('You want to test ' + M.what + ' with data on ' + M.shock + '. You run ' + M.reg + (M.par ? ' and know ' + M.par : '') + '. The estimate is β̂ = ' + f(d.b) + ' with SE = ' + f(d.se) + '.'),
       steps: [
         { h: 'What does the model predict?', ask: 'Solve the model for the multiplier that β measures.', q: choice(e('β = ' + f(mv)), M.wrong.map(w => e('β = ' + w))), show: e('The model predicts ' + M.mtxt + '. Use Cramer’s rule or substitution on the formula-sheet system if you need to derive it.') },
@@ -1217,18 +1370,312 @@ const SP = (function () {
         show: '<div class="mxwrap">A₂ = ' + mx(A2, 1) + '</div>' + e('det(A₂) = ' + detOf(A2) + ' = ' + c.d[1] + ', so ' + S.x[1] + ' = ' + par(c.d[1]) + ' / ' + par(S.det) + ' = ' + x[1] + '.') },
       { h: 'Read the signs', ask: 'What happens in the economy?', q: choice(e(c.ok), c.bad.map(e)), show: e((c.m ? c.m + '. ' : '') + c.ok + (S.x[1] === 'dE' || S.x[1] === 'de' ? ' Remember: E or e up means the domestic currency depreciates.' : '')) }
     ];
-    return { kind: 'cr', sys: sk, shock: c.id, unit: S.unit, title: 'Cramer’s rule · ' + S.short, src: 'Method: Part 15 slides 34–38 and Part 18 slides 26–27 · system: formula sheet eq. (' + S.eq + ')' + (c.src ? ' · task: ' + c.src : ''),
+    return { kind: 'cr', sys: sk, shock: c.id, unit: S.unit, vd: { k: 'cr', sk, shock: c.id, seq: ['endo', 'sys', 'b', 'det', 'c1', 'c2', 'signs'] }, title: 'Cramer’s rule · ' + S.short, src: 'Method: Part 15 slides 34–38 and Part 18 slides 26–27 · system: formula sheet eq. (' + S.eq + ')' + (c.src ? ' · task: ' + c.src : ''),
       prompt: e(S.name + '. ' + c.txt + ' Derive the change in both endogenous variables with Cramer’s rule.'), steps,
       end: e('Result: ' + S.x[0] + ' = ' + x[0] + ' and ' + S.x[1] + ' = ' + x[1] + '. Check by substitution (also allowed in the exam): ' + S.sub(x[0], x[1], b[0], b[1])),
       g: c.g ? [S.graph, { regime: S.regime, shock: c.g }] : null };
   }
+  const PN = { dm: 1, dg: 1, dps: 1, dpsNeg: -1, dRs: 1, de: 1, delta: 1, lambda: 1, c1: 0.6, NX1: 0.2, NX2: 0.3, NX3: 0.8, b2: 1.5, d1: 0.5, d2: 1,
+    dG: 1, dT: 1, dTNeg: -1, dM: 1, dH: 1, dYs: 1, dYsNeg: -1, dE: 1, db0Neg: -1, dd0Neg: -1, dc0Neg: -1 };
+  const DETSIGN = { CCF: 1, CCX: -1, IZF: 1, IZX: -1 };
   const CR_VARIANTS = [['any', 'Any system'], ['CCF', 'Capacity-constrained, flexible'], ['CCX', 'Capacity-constrained, fixed'], ['IZF', 'ISZZ–LMZZ, floating'], ['IZX', 'ISZZ–LMZZ, fixed']];
 
   return {
     ht: v => (HTV[v] || HTV[pick(Object.keys(HTV))])(),
     cr: (v, shock) => cramer(v === 'any' ? null : v, shock),
-    HT_VARIANTS, CR_VARIANTS, SYS, SH, bell, neg
+    HT_VARIANTS, CR_VARIANTS, SYS, SH, bell, neg, par, detOf, PN, DETSIGN
   };
+})();
+// Step-by-step pictures. SV.board(p, s) draws one board for a problem p from SP after s completed steps:
+// what the finished steps found, plus the picture for the open step, so it builds up as the student answers.
+// Hypothesis tests: the estimate on a ruler marked in standard errors, the same distance on the t scale under
+// the bell curve, and the 95% interval, all on one horizontal scale. Cramer's rule: shock → system →
+// endogenous variables, then b, det(A), each column replaced by b, and the signs.
+// Colours: estimate blue, claimed value (H0) ink, standard error gold, reject orange; in matrices b is gold,
+// the + diagonal blue and the − diagonal orange.
+const SV = (function () {
+  'use strict';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const f = (x, d) => DR.f(x, d == null ? 2 : d);
+  const n = x => (Math.round(x * 10) / 10).toString();
+  const HAT = '̂';
+
+  /* ---------------- hypothesis tests: one ruler per coefficient ---------------- */
+  // two drawing widths: wide beside the steps and on tablets, narrow on phones (labels stay about 11px or more)
+  const GW = { W: 460, L: 28, R: 432, c: 'w' }, GN = { W: 340, L: 22, R: 318, c: 'n' }, AX = 84;
+  const tw = (s, px) => String(s).length * px * 0.56 + 2;
+  const tx = (x, y, s, cls, a, extra) => '<text class="' + cls + '" x="' + n(x) + '" y="' + n(y) + '"' + (a ? ' text-anchor="' + a + '"' : '') + (extra || '') + '>' + esc(s) + '</text>';
+  const ln = (x1, y1, x2, y2, cls, extra) => '<line class="' + cls + '" x1="' + n(x1) + '" y1="' + n(y1) + '" x2="' + n(x2) + '" y2="' + n(y2) + '"' + (extra || '') + '/>';
+  const grp = (on, body) => (on && body ? '<g class="sv-new">' + body + '</g>' : body);
+
+  // T: {par, c, b, se, t, lo, hi, rej}. o says what to draw (see the boards below); G is the drawing width.
+  function ruler(T, o, G) {
+    const W = G.W, L = G.L, R = G.R, fit = (x, w) => Math.max(L - 18 + w / 2, Math.min(R + 18 - w / 2, x));
+    const t = T.t, hasZero = !!o.zero && T.c !== 0, z0 = -T.c / T.se, base = o.range === 'ci' ? 1.2 : 3.3;
+    let a = Math.min(-base, t - 2.6), b = Math.max(base, t + 2.6);
+    if (hasZero) { a = Math.min(a, z0 - 0.9); b = Math.max(b, z0 + 0.9); }
+    const X = z => L + (z - a) / (b - a) * (R - L), u = (R - L) / (b - a), P = T.par;
+    // rows: text that the vertical guides stop at ({y} across the width, {y, x1, x2} for a panel name)
+    const ex = X(t), x0 = X(0), rows = [{ y: AX + 19 }];
+    const guides = [ex].concat(o.flag ? [x0] : []).concat(hasZero ? [X(z0)] : []);
+    const title = (y0, s) => { const w = tw(s, 11.5), sides = [[L - 14, 'start', L - 14, L - 14 + w], [R + 14, 'end', R + 14 - w, R + 14]];
+      const hits = sd => guides.filter(g => g >= sd[2] - 6 && g <= sd[3] + 6).length, sd = hits(sides[1]) < hits(sides[0]) ? sides[1] : sides[0];
+      rows.push({ y: y0, x1: sd[2] - 5, x2: sd[3] + 5 });
+      return tx(sd[0], y0, s, 'sv-pl', sd[1]); };
+    let band = '', axis = '', zero = '', brk = '', hops = '', flag = '', est = '', bell = '', ci = '', y = AX + 26;
+
+    // ruler: one tick per standard error, labelled in the coefficient's own units
+    const ks = []; for (let k = Math.ceil(a - 1e-9); k <= Math.floor(b + 1e-9); k++) ks.push(k);
+    const lw = Math.max.apply(null, ks.map(k => tw(f(T.c + k * T.se), 12))) + 6;
+    const stp = [1, 2, 4, 5, 10].find(m => m * u >= lw) || 10;
+    ks.forEach(k => {
+      axis += ln(X(k), AX - 4, X(k), AX + 4, 'sv-tk');
+      if (k % stp === 0 && !(hasZero && Math.abs(X(k) - X(z0)) < lw)) axis += tx(X(k), AX + 19, f(T.c + k * T.se), 'sv-tl', 'middle');
+    });
+    axis += ln(L - 16, AX, R + 16, AX, 'sv-ax');
+    if (o.band) {
+      const b1 = X(Math.max(a, -2)), b2 = X(Math.min(b, 2));
+      band = grp(o.bandNew, '<rect class="sv-out" x="' + n(L - 16) + '" y="' + (AX - 7) + '" width="' + n(b1 - L + 16) + '" height="14"/><rect class="sv-out" x="' + n(b2) + '" y="' + (AX - 7) + '" width="' + n(R + 16 - b2) + '" height="14"/><rect class="sv-band" x="' + n(b1) + '" y="' + (AX - 7) + '" width="' + n(b2 - b1) + '" height="14"/>');
+    }
+    if (hasZero) zero = grp(o.zeroNew, '<path class="sv-zd" d="M' + n(X(z0)) + ',' + (AX - 6) + ' l6,6 l-6,6 l-6,-6 z"/>' + tx(X(z0), AX + 19, '0', 'sv-zt', 'middle'));
+
+    // brackets under the ruler: distances to read off
+    (o.br || []).forEach((B, i) => {
+      const yy = AX + 36 + i * 32, x1 = X(B.z1), x2 = X(B.z2), w = tw(B.lab, 12);
+      brk += grp(B.nw, ln(x1, yy, x2, yy, 'sv-br ' + B.cls) + ln(x1, yy - 5, x1, yy + 5, 'sv-br ' + B.cls) + ln(x2, yy - 5, x2, yy + 5, 'sv-br ' + B.cls) + tx(fit((x1 + x2) / 2, w), yy + 17, B.lab, 'sv-brt ' + B.cls, 'middle'));
+      rows.push({ y: yy + 17 }); y = yy + 24;
+    });
+
+    // hops: count the standard errors from the claimed value to the estimate
+    if (o.hops) {
+      const z1 = o.hops.from, d = t - z1, sg = d < 0 ? -1 : 1, full = Math.floor(Math.abs(d) + 1e-9);
+      for (let k = 0; k <= full; k++) {
+        const za = z1 + sg * k, zb = k < full ? za + sg : t;
+        if (Math.abs(zb - za) < 0.04) continue;
+        const xa = X(za), xb = X(zb), h = Math.min(17, Math.abs(xb - xa) * 0.55), del = o.hops.nw ? ' style="animation-delay:' + (0.15 + k * 0.16).toFixed(2) + 's"' : '';
+        hops += '<path class="sv-hop' + (k < full ? '' : ' part') + (o.hops.nw ? ' dr' : '') + '" pathLength="1" d="M' + n(xa) + ',' + AX + ' Q' + n((xa + xb) / 2) + ',' + n(AX - 2 * h) + ' ' + n(xb) + ',' + AX + '"' + del + '/>';
+        if (k < full && Math.abs(xb - xa) >= 13) hops += tx((xa + xb) / 2, AX - h - 5, String(k + 1), 'sv-hopn' + (o.hops.nw ? ' sv-new' : ''), 'middle', del);
+      }
+    }
+
+    // the claimed value as a flag; the estimate as a dot with its label kept clear of the flag pole
+    if (o.flag) {
+      const w = tw(o.flag, 13) + 16, fx = Math.max(4 + w / 2, Math.min(W - 4 - w / 2, x0));
+      flag = grp(o.flagNew, '<rect class="sv-flag' + (o.flagQ ? ' q' : '') + '" x="' + n(fx - w / 2) + '" y="4" width="' + n(w) + '" height="24" rx="7"/>' + tx(fx, 21, o.flag, 'sv-flagt' + (o.flagQ ? ' q' : ''), 'middle') + ln(x0, 28, x0, AX, 'sv-pole') + '<path class="sv-h0d" d="M' + n(x0) + ',' + (AX - 6) + ' l6,6 l-6,6 l-6,-6 z"/>');
+    }
+    const el = P + HAT + ' = ' + f(T.b), ew = tw(el, 13.5);
+    let lx = ex;
+    if (o.flag && Math.abs(lx - x0) < ew / 2 + 6) lx = ex >= x0 ? x0 + 6 + ew / 2 : x0 - 6 - ew / 2;
+    est = tx(fit(lx, ew), 48, el, 'sv-estt', 'middle') + '<circle class="sv-est" cx="' + n(ex) + '" cy="' + AX + '" r="6.5"/>';
+
+    // the t scale: the same horizontal positions, read in standard errors from H0, under the bell curve
+    if (o.bell) {
+      const y2 = y + 14, yb = y2 + 100, Y = z => yb - Math.exp(-z * z / 2) * 70;
+      let d = ''; for (let i = 0; i <= 180; i++) { const z = a + (b - a) * i / 180; d += (i ? ' L' : 'M') + n(X(z)) + ',' + n(Y(z)); }
+      const tail = (z1, z2) => { let s = 'M' + n(X(z1)) + ',' + yb; for (let i = 0; i <= 40; i++) { const z = z1 + (z2 - z1) * i / 40; s += ' L' + n(X(z)) + ',' + n(Y(z)); } return s + ' L' + n(X(z2)) + ',' + yb + ' Z'; };
+      let g = (a < -2 ? '<path class="sv-tail" d="' + tail(a, -2) + '"/>' : '') + (b > 2 ? '<path class="sv-tail" d="' + tail(2, b) + '"/>' : '') + '<path class="sv-curve" d="' + d + '"/>' + ln(L - 16, yb, R + 16, yb, 'sv-ax');
+      const zs = []; for (let k = Math.ceil(a - 1e-9); k <= Math.floor(b + 1e-9); k++) zs.push(k);
+      const zstp = [1, 2, 4, 5].find(m => m * u >= 26) || 5;
+      zs.forEach(k => { g += ln(X(k), yb - 4, X(k), yb + 4, 'sv-tk'); if (k % zstp === 0 || Math.abs(k) === 2) g += tx(X(k), yb + 17, f(k, 0), Math.abs(k) === 2 ? 'sv-tlb' : 'sv-tl', 'middle'); });
+      const tlab = 't = ' + f(t), tcx = fit(ex, tw(tlab, 13.5)), cap = 't scale: standard errors away from H0';
+      g += tx(fit((L + R) / 2, tw(cap, 11.5)), yb + 35, cap, 'sv-pl', 'middle');
+      if (o.bell === 2) [[a, -2], [2, b]].forEach(([z1, z2]) => { if (z2 > z1 && X(z2) - X(z1) > 48) g += grp(o.verdNew, tx((X(z1) + X(z2)) / 2, yb - 9, 'reject', 'sv-rl', 'middle')); });
+      const cls = o.bell === 2 ? (T.rej ? ' r' : '') : '';
+      g += grp(o.verdNew, ln(ex, yb, ex, yb - 82, 'sv-tm' + cls) + tx(tcx, yb - 87, tlab, 'sv-tml' + cls, 'middle'));
+      bell = grp(o.bellNew, g);
+      rows.push({ y: yb + 17 }, { y: yb + 35 }); y = yb + 42;
+    }
+
+    // the 95% interval around the estimate, on the same scale: does it reach H0?
+    if (o.ci) {
+      const y3 = y + 14, by = y3 + 24, x1 = X(t - 2), x2 = X(t + 2);
+      let g = title(y3 + 2, '95% interval: ' + P + HAT + ' ± 2·SE');
+      if (o.ci === 1) g += ln(x1, by, x2, by, 'sv-ciq') + tx(x1, by + 20, '?', 'sv-ciqt', 'middle') + tx(x2, by + 20, '?', 'sv-ciqt', 'middle');
+      else g += grp(o.ciVNew, ln(x1, by, x2, by, 'sv-ci' + (o.ciGray ? ' n' : T.rej ? ' r' : '')) + tx(x1, by + 20, f(T.lo), 'sv-tlb', 'middle') + tx(x2, by + 20, f(T.hi), 'sv-tlb', 'middle'));
+      g += '<circle class="sv-est" cx="' + n(ex) + '" cy="' + by + '" r="5.5"/>';
+      ci = grp(o.ciNew, g);
+      rows.push({ y: by + 20 }); y = by + 26;
+    }
+
+    // vertical guides through every panel, broken around the label rows
+    const bot = y;
+    const vline = (x, y1, cls) => { let s = '', from = y1; rows.filter(r => r.y > y1 && (r.x1 == null || (x >= r.x1 && x <= r.x2))).map(r => r.y).sort((p, q) => p - q).forEach(r => { if (r - 13 > from) s += ln(x, from, x, r - 13, cls); from = r + 5; }); if (bot - 4 > from) s += ln(x, from, x, bot - 4, cls); return s; };
+    let back = '';
+    const below = o.bell || o.ci || (o.br && o.br.length);
+    if (o.flag && below) back += vline(x0, AX + 8, 'sv-h0l');
+    if (o.bell || o.ci) back += vline(ex, AX + 8, 'sv-el');
+    if (hasZero && (o.ci || (o.br && o.br.length))) back += vline(X(z0), AX + 8, 'sv-zl');
+
+    const aria = 'Estimate ' + f(T.b) + ' on a ruler with one tick per standard error (' + f(T.se) + ')' + (o.flag ? '; claimed value ' + f(T.c) : '') +
+      (o.hops ? '; the estimate is ' + f(Math.abs(t)) + ' standard errors ' + (t > 0 ? 'above' : 'below') + ' it' : '') +
+      (o.bell === 2 ? '; t = ' + f(t) + (T.rej ? ' lies beyond ±2: reject H0' : ' lies between −2 and 2: do not reject H0') : o.bell ? '; t = ' + f(t) + ' on the bell curve' : '') +
+      (o.ci === 2 ? '; 95% interval ' + f(T.lo) + ' to ' + f(T.hi) + (o.ciGray ? '' : (T.rej ? ', which excludes ' : ', which contains ') + f(T.c)) : '') + '.';
+    return '<svg class="svsvg ' + G.c + '" viewBox="0 0 ' + W + ' ' + n(bot + 4) + '" role="img" aria-label="' + esc(aria) + '">' + back + band + axis + zero + brk + hops + flag + est + bell + ci + '</svg>';
+  }
+
+  const rul = (T, o, mode) => ruler(T, o, GW) + (mode === 'inline' ? ruler(T, o, GN) : '');
+  const V = {
+    e: x => '<span class="ve">' + esc(x) + '</span>', h: x => '<span class="vh">' + esc(x) + '</span>', s: x => '<span class="vs">' + esc(x) + '</span>',
+    t: x => '<span class="vt">' + esc(x) + '</span>', q: '<span class="vq">?</span>'
+  };
+  const fact = (on, nw, html) => (on ? '<li' + (nw ? ' class="sv-new"' : '') + '>' + html + '</li>' : '');
+  const dec = rej => (rej ? '<b class="vr">reject</b>' : '<b class="vk">do not reject</b>');
+  const head = (T, o) => '<div class="svh">' + (o.title ? '<b class="svt">' + esc(o.title) + '</b>' : '') +
+    '<span class="svk h0' + (o.h0q ? ' q' : '') + '">' + esc('H0: ' + T.par + ' = ' + (o.h0q ? '?' : f(T.c))) + '</span>' +
+    (o.ci ? '<span class="svk est">' + esc('95% CI [' + f(T.lo) + ', ' + f(T.hi) + ']') + '</span>' : '<span class="svk est">' + esc(T.par + HAT + ' = ' + f(T.b)) + '</span><span class="svk se">' + esc('SE = ' + f(T.se)) + '</span>') +
+    (o.verdict ? '<span class="svk ' + (T.rej ? 'rej' : 'ok') + (o.verdictNew ? ' sv-new' : '') + '">' + (T.rej ? 'reject' : 'do not reject') + '</span>' : '') + '</div>';
+  const banner = (rej, txt, nw) => '<div class="svv ' + (rej ? 'rej' : 'ok') + (nw ? ' sv-new' : '') + '">' + esc(txt) + '</div>';
+
+  // one coefficient: slope or intercept tests and a model's multiplier
+  function htOne(p, s, mode) {
+    const v = p.vd, T = v.T[0], P = T.par, at = k => v.seq.indexOf(k);
+    const iM = at('mod'), iH = at('hyp'), iT = at('t'), iD = at('dec'), iC = at('ci'), iK = at('con'), th = v.th || 'the model';
+    const flagOn = s > iH || (iM >= 0 && s > iM);
+    const o = {
+      flag: flagOn ? (s > iH ? 'H0: ' : 'model: ') + P + ' = ' + f(T.c) : '', flagNew: s === iH + 1 || (iM >= 0 && s === iM + 1),
+      br: s === iT ? [{ z1: 0, z2: T.t, lab: P + HAT + ' − ' + f(T.c) + ' = ' + f(T.b - T.c) + ': how many SEs?', cls: 'q', nw: true }]
+        : s > iT ? [{ z1: 0, z2: T.t, lab: f(T.b - T.c) + ' ÷ ' + f(T.se) + ' = ' + f(T.t) + ' SEs', cls: 'k', nw: s === iT + 1 }] : [],
+      hops: s > iT ? { from: 0, nw: s === iT + 1 } : null,
+      band: s > iD, bandNew: s === iD + 1, bell: s > iD ? 2 : s === iD ? 1 : 0, bellNew: s === iD, verdNew: s === iD + 1,
+      ci: iC < 0 ? 0 : s > iC ? 2 : s === iC ? 1 : 0, ciNew: s === iC, ciVNew: s === iC + 1
+    };
+    let F = '';
+    if (iM >= 0) F += fact(s > iM, s === iM + 1, 'Model: ' + esc(v.mtxt));
+    F += fact(s > iH, s === iH + 1, 'H0: ' + P + ' = ' + V.h(f(T.c)) + ' against Ha: ' + P + ' ≠ ' + V.h(f(T.c)) + ' (two-sided)');
+    F += fact(s >= iT, s === iT || s === iT + 1, 't = (' + P + HAT + ' − ' + V.h(f(T.c)) + ') / SE = (' + V.e(f(T.b)) + ' − ' + V.h(f(T.c)) + ') / ' + V.s(f(T.se)) + ' = ' + (s > iT ? V.t(f(T.t)) : V.q));
+    F += fact(s > iD, s === iD + 1, '|t| = ' + V.t(f(Math.abs(T.t))) + (T.rej ? ' &gt; 2: t is in a tail → ' : ' ≤ 2: t is between −2 and 2 → ') + dec(T.rej) + ' H0');
+    if (iC >= 0) F += fact(s >= iC, s === iC || s === iC + 1, '95% CI = ' + V.e(f(T.b)) + ' ± 2·' + V.s(f(T.se)) + ' = ' + (s > iC ? '[' + esc(f(T.lo)) + ', ' + esc(f(T.hi)) + ']: ' + V.h(f(T.c)) + ' is ' + (T.rej ? 'outside' : 'inside') + ' → ' + dec(T.rej) : '[' + V.q + ', ' + V.q + ']'));
+    const fin = s > iK ? banner(T.rej, (T.rej ? 'Reject H0: ' : 'Do not reject H0: ') + P + ' = ' + f(T.c) + (T.rej ? ', so the data are not in line with ' : ', so the data are consistent with ') + th + '.', s === iK + 1) : '';
+    return '<div class="svb ht">' + head(T, { h0q: !(s > iH) }) + rul(T, o, mode) + (F ? '<ol class="svf">' + F + '</ol>' : '') + fin + '</div>';
+  }
+
+  // an Excel table: the printed t Stat measures the distance from 0
+  function htExcel(p, s, mode) {
+    const v = p.vd, A = v.T[0], B = v.T[1], th = v.th;
+    const oa = { flag: 'H0: α = 0',
+      br: s === 0 ? [{ z1: 0, z2: A.t, lab: 'printed t Stat ' + f(A.t) + ' = SEs from 0 = from H0 ✓', cls: 'k', nw: true }] : [],
+      hops: s >= 1 ? { from: 0, nw: s === 1 } : null, band: s > 1, bandNew: s === 2, bell: s === 1 ? 1 : 0, bellNew: s === 1 };
+    const ob = { flag: 'H0: β = 1', zero: 1, zeroNew: s === 0,
+      br: [{ z1: -B.c / B.se, z2: B.t, lab: 'printed t Stat ' + f(B.t0) + ' = SEs from 0', cls: 'x', nw: s === 0 },
+        s < 3 ? { z1: 0, z2: B.t, lab: 'UIP needs SEs from 1: ' + (s < 2 ? '?' : '(β' + HAT + ' − 1)/SE = ?'), cls: 'q', nw: s === 0 || s === 2 }
+          : { z1: 0, z2: B.t, lab: '(β' + HAT + ' − 1)/SE = ' + f(B.t) + ': the t you need', cls: 'k', nw: s === 3 }],
+      hops: s >= 3 ? { from: 0, nw: s === 3 } : null, band: s > 3, bandNew: s === 4,
+      bell: s === 3 ? 1 : s === 4 ? 2 : 0, bellNew: s === 3, verdNew: s === 4, ci: s >= 3 && s <= 4 ? 2 : 0, ciGray: s === 3, ciNew: s === 3, ciVNew: s === 4 };
+    if (th !== 'UIP') ob.br[1].lab = ob.br[1].lab.replace('UIP', 'Relative PPP');
+    let F = fact(s > 0, s === 1, 'Excel’s t Stat = coefficient ÷ SE: the distance from 0. Right for α (H0: α = 0), not for β (H0: β = 1).');
+    F += fact(s > 1, s === 2, 'α: |t| = ' + V.t(f(Math.abs(A.t))) + (A.rej ? ' &gt; 2 → ' : ' ≤ 2 → ') + dec(A.rej) + ' α = 0');
+    F += fact(s >= 2, s === 2 || s === 3, 'β: t = (β' + HAT + ' − ' + V.h('1') + ') / SE = (' + V.e(f(B.b)) + ' − ' + V.h('1') + ') / ' + V.s(f(B.se)) + ' = ' + (s > 2 ? V.t(f(B.t)) + ', not the printed ' + esc(f(B.t0)) : V.q));
+    F += fact(s > 3, s === 4, 'β: |t| = ' + V.t(f(Math.abs(B.t))) + (B.rej ? ' &gt; 2, and 1 is outside ' : ' ≤ 2, and 1 is inside ') + '[' + esc(f(B.lo)) + ', ' + esc(f(B.hi)) + '] → ' + dec(B.rej) + ' β = 1');
+    const fin = s > 4 ? banner(!v.holds, v.holds ? 'Neither H0 is rejected: the data are consistent with ' + th + '.' : 'Rejecting ' + [A.rej ? 'α = 0' : null, B.rej ? 'β = 1' : null].filter(Boolean).join(' and ') + ' is enough: the data are not in line with ' + th + '.', s === 5) : '';
+    return '<div class="svb ht"><div class="svblk">' + head(A, { title: 'Intercept', verdict: s > 1, verdictNew: s === 2 }) + rul(A, oa, mode) + '</div><div class="svblk">' +
+      head(B, { title: 'Slope', verdict: s > 3, verdictNew: s === 4 }) + rul(B, ob, mode) + '</div><ol class="svf">' + F + '</ol>' + fin + '</div>';
+  }
+
+  // confidence intervals only: is the claimed value inside?
+  function htCI(p, s, mode) {
+    const v = p.vd, A = v.T[0], B = v.T[1], th = v.th;
+    const oa = { range: 'ci', flag: 'H0: α = 0', ci: 2, ciGray: s < 1, ciVNew: s === 1 };
+    const ob = { range: 'ci', flag: s >= 1 ? 'H0: β = 1' : '', flagNew: s === 1, zero: s >= 2 ? 1 : 0, zeroNew: s === 2, ci: 2, ciGray: s < 2, ciVNew: s === 2 };
+    let F = fact(s > 0, s === 1, 'α: 0 is ' + (A.rej ? 'outside' : 'inside') + ' [' + esc(f(A.lo)) + ', ' + esc(f(A.hi)) + '] → ' + dec(A.rej) + ' α = 0');
+    F += fact(s > 1, s === 2, 'β: 1 is ' + (B.rej ? 'outside' : 'inside') + ' [' + esc(f(B.lo)) + ', ' + esc(f(B.hi)) + '] → ' + dec(B.rej) + ' β = 1');
+    F += fact(s === 2, true, 'Is 0 inside the slope’s interval? ' + V.q);
+    F += fact(s > 2, s === 3, '0 is ' + (v.rel ? 'outside the slope’s interval: the slope is significantly different from 0' : 'inside the slope’s interval: we cannot even reject “no relationship”'));
+    const fin = s > 3 ? banner(!v.holds, v.holds ? 'Neither H0 is rejected: the data are consistent with ' + th + '.' : 'Rejecting ' + (A.rej && B.rej ? 'both hypotheses' : A.rej ? 'α = 0' : 'β = 1') + ' is enough: the data are not in line with ' + th + '.', s === 4) : '';
+    return '<div class="svb ht"><div class="svblk">' + head(A, { title: 'Intercept', ci: 1, verdict: s > 0, verdictNew: s === 1 }) + rul(A, oa, mode) + '</div><div class="svblk">' +
+      head(B, { title: 'Slope', ci: 1, h0q: s < 1, verdict: s > 1, verdictNew: s === 2 }) + rul(B, ob, mode) + '</div>' + (F ? '<ol class="svf">' + F + '</ol>' : '') + fin + '</div>';
+  }
+
+  /* ---------------- Cramer's rule ---------------- */
+  const TOKRE = /dp\*|dȳ|dR\*|dY\*|dNX0|dc0|db0|dd0|dg|dm|de|dT|dG|dM|dE|dH/g;
+  const toks = s => String(s).match(TOKRE) || [];
+  const terms = s => String(s).split(/ (?=[+−] )/);
+  // b with every term kept (on) or set to zero (off) for this shock
+  const survive = (S, c) => { const sh = {}; c.b.forEach(x => toks(x).forEach(k => { sh[k] = 1; })); return S.b.map(row => terms(row).map(tm => ({ tm, on: toks(tm).some(k => sh[k]) }))); };
+  const exoOf = S => { const out = []; S.b.forEach(r => toks(r).forEach(k => { if (out.indexOf(k) < 0) out.push(k); })); return out; };
+  const shockOf = c => (c.txt.match(/\(([^)]*[<>][^)]*)\)/g) || []).map(m => m.slice(1, -1)).join(', ');
+  // signs of x_i, det(A_i) and det(A), every parameter positive and each shock with the sign in its text
+  const signsOf = (sk, c) => { const ds = SP.DETSIGN[sk]; return c.xf(SP.PN).map(x => { const sx = Math.abs(x) < 1e-12 ? 0 : x > 0 ? 1 : -1; return { x: sx, num: sx * ds, den: ds }; }); };
+  const WORD = { dp: ['prices rise', 'prices fall', 'prices do not move'], de: ['e rises: the currency depreciates', 'e falls: the currency appreciates', 'e does not move'],
+    dE: ['E rises: the currency depreciates', 'E falls: the currency appreciates', 'E does not move'], dm: ['the money supply rises', 'the money supply falls', 'the money supply does not move'],
+    dY: ['output rises', 'output falls', 'output does not move'], dF: ['reserves rise', 'reserves fall', 'reserves do not move'] };
+  const word = (x, sx) => WORD[x][sx > 0 ? 0 : sx < 0 ? 1 : 2];
+  const arrow = sx => (sx > 0 ? '↑' : sx < 0 ? '↓' : '0');
+  const sgc = (sx, nw) => '<i class="sg ' + (sx > 0 ? 'p' : sx < 0 ? 'm' : 'z') + (nw ? ' sv-pop' : '') + '" aria-label="' + (sx > 0 ? 'positive' : sx < 0 ? 'negative' : 'zero') + '">' + (sx > 0 ? '+' : sx < 0 ? '−' : '0') + '</i>';
+  const sgq = '<i class="sg q">?</i>';
+
+  function mat(M, o) {
+    o = o || {};
+    let h = '<span class="svmx' + (o.diag ? ' dg' : '') + (o.cls ? ' ' + o.cls : '') + '" style="--c:' + M[0].length + '">';
+    if (o.diag) h += '<svg class="svdg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="p" x1="18" y1="22" x2="82" y2="78"/><line class="m" x1="82" y1="22" x2="18" y2="78"/></svg>';
+    M.forEach((r, i) => r.forEach((x, j) => { const c = o.cell ? o.cell(i, j) : ''; h += '<span' + (c ? ' class="' + c + '"' : '') + '>' + esc(x) + '</span>'; }));
+    return h + '</span>';
+  }
+  const vecM = (v, cls) => mat(v.map(x => [x]), { cell: () => cls });
+  const frac = (a, b) => '<span class="svfr"><span>' + a + '</span><span>' + b + '</span></span>';
+  const gp = (body, cap) => '<span class="svgp">' + body + (cap ? '<span class="cap">' + esc(cap) + '</span>' : '') + '</span>';
+  const op = s => '<span class="op">' + s + '</span>';
+  const cap = s => '<p class="svcap">' + s + '</p>';
+  const chip = (x, cls) => '<span class="svc' + (cls ? ' ' + cls : '') + '">' + esc(x) + '</span>';
+
+  function crBoard(p, s) {
+    const v = p.vd, sk = v.sk, S = SP.SYS[sk], c = SP.SH[sk].find(x => x.id === v.shock), par = SP.par;
+    const A = S.A, b = c.b, X = S.x, A1 = [[b[0], A[0][1]], [b[1], A[1][1]]], A2 = [[A[0][0], b[0]], [A[1][0], b[1]]];
+    const sg = signsOf(sk, c), shock = shockOf(c), exo = exoOf(S), hit = {}, fin = s >= 7;
+    b.forEach(x => toks(x).forEach(k => { hit[k] = 1; }));
+
+    let h = '<div class="svb cr"><div class="svmap">' +
+      '<span class="mg"><span class="lab">Shock</span>' + chip(shock, 'sh') + '</span><span class="mar" aria-hidden="true">→</span>' +
+      '<span class="mg"><span class="lab">System</span>' + chip(s < 2 ? 'eq. (?)' : 'eq. (' + S.eq + ')', 'sy' + (s < 2 ? ' q' : s === 2 ? ' sv-new' : '')) + '</span><span class="mar" aria-hidden="true">→</span>' +
+      '<span class="mg"><span class="lab">Solve for</span><span class="xs">' + X.map((x, i) => (s < 1 ? chip('?', 'x q') : '<span class="svc x' + (s === 1 ? ' sv-new' : '') + '">' + esc(x) +
+        (fin ? '<b class="ar ' + (sg[i].x ? (sg[i].x > 0 ? 'up' : 'dn') : 'z') + ' sv-pop">' + arrow(sg[i].x) + '</b>' : '') + '</span>')).join('') + '</span></span></div>';
+    if (fin) h += '<p class="svres sv-new">' + X.map((x, i) => '<b>' + esc(x) + ' ' + arrow(sg[i].x) + '</b> ' + esc(word(x, sg[i].x))).join(' · ') + '</p>';
+
+    const eqS = (cls) => '<div class="sveq' + (cls ? ' ' + cls : '') + '">' + gp(mat(A)) + op('·') + gp(vecM(X, 'x')) + op('=') + gp(vecM(b, 'b')) + '</div>';
+    const termsH = (cut, nw) => '<div class="svterms' + (nw ? ' nw' : '') + '">' + survive(S, c).map((row, i) => '<div class="tr"><span class="bl">b' + (i ? '₂' : '₁') + ' =</span>' +
+      row.map(x => '<span class="tm' + (cut ? (x.on ? ' on' : ' off') : '') + '">' + esc(x.tm) + '</span>').join('') + (cut ? '<span class="res">→ ' + esc(b[i]) + '</span>' : '') + '</div>').join('') + '</div>';
+    const prod = M => '<u class="pp">' + esc(par(M[0][0]) + '·' + par(M[1][1])) + '</u> − <u class="pm">' + esc(par(M[0][1]) + '·' + par(M[1][0])) + '</u>';
+    const legend = '<span class="svleg"><i class="p">↘ multiply, then +</i><i class="m">↙ multiply, then −</i></span>';
+    const colQ = k => {
+      const M = k ? A2 : A1, nm = k ? 'A₂' : 'A₁';
+      return cap('Replace column ' + (k + 1) + ' of A by b (gold), take the determinant, divide by det(A).') +
+        '<div class="svdet">' + gp(mat(M, { diag: true, cell: (i, j) => (j === k ? 'b sl' : '') }), nm) + '<span class="svfx">det(' + nm + ') = ' + prod(M) + ' = <b class="vq">?</b></span></div>' + legend +
+        '<div class="svline">' + esc(X[k]) + ' =' + frac('det(' + nm + ')', 'det(A)') + '=' + frac('<b class="vq">?</b>', esc(S.det)) + '</div>';
+    };
+    const rowsH = (fill) => X.map((x, i) => '<div class="svsr"><span class="xv">' + esc(x) + '</span>' + op('=') + frac(esc(c.d[i]) + ' ' + (fill ? sgc(sg[i].num, s === 7) : sgq), esc(S.det) + ' ' + (fill ? sgc(sg[i].den, s === 7) : sgq)) +
+      (fill && c.x[i].length < c.d[i].length + S.det.length ? '<span class="xrw">' + op('=') + '<span class="xr">' + esc(c.x[i]) + '</span></span>' : '') + '<span class="res' + (fill ? '' : ' q') + '">' + (fill ? sgc(sg[i].x, s === 7) + ' <b>' + arrow(sg[i].x) + '</b> ' + esc(word(x, sg[i].x)) : '→ ' + sgq) + '</span></div>').join('');
+
+    let st = '';
+    if (s === 0) {
+      const pool = X.concat(exo).sort((p1, p2) => p1.slice(1).toLowerCase().localeCompare(p2.slice(1).toLowerCase()));
+      st = cap('These changes appear in the model. Which two does it determine (endogenous)? The others are given from outside (exogenous).') + '<div class="svpool">' + pool.map(x => chip(x)).join('') + '</div>';
+    } else if (s === 1) {
+      st = '<div class="svsort sv-new"><div><span class="lab">Endogenous: solve for</span>' + X.map(x => chip(x, 'x')).join('') + '</div><div><span class="lab">Exogenous: given (gold = the shock)</span>' + exo.map(x => chip(x, hit[x] ? 'sh' : '')).join('') + '</div></div>' +
+        cap('Which formula-sheet equation has these two on the left?') + '<div class="sveq">' + gp(mat([['?', '?'], ['?', '?']], { cls: 'q' }), 'A') + op('·') + gp(vecM(X, 'x'), 'x') + op('=') + gp(vecM(['?', '?'], 'bq'), 'b') + '</div>';
+    } else if (s === 2) {
+      st = '<div class="sveq sv-new">' + gp(mat(A), 'A: coefficients') + op('·') + gp(vecM(X, 'x'), 'x: solve for') + op('=') + gp(vecM(['b₁', 'b₂'], 'b'), 'b: exogenous') + '</div>' + termsH(false) +
+        cap('The shock is ' + esc(shock) + '; every other exogenous change is 0. Which terms are left in b?');
+    } else if (s === 3) {
+      st = termsH(true, true) + eqS('sv-new') + cap('det(A): multiply along each diagonal, then subtract.') +
+        '<div class="svdet">' + gp(mat(A, { diag: true, cell: (i, j) => (i === j ? 'dp' : 'dm') }), 'A') + '<span class="svfx">det(A) = ' + prod(A) + ' = <b class="vq">?</b></span></div>' + legend;
+    } else if (s === 4) {
+      st = '<div class="svline sv-new">det(A) =<span class="svfx">' + prod(A) + ' = <b>' + esc(S.det) + '</b></span>' + sgc(SP.DETSIGN[sk], true) + '</div>' + colQ(0);
+    } else if (s === 5) {
+      st = '<div class="svline sv-new">' + esc(X[0]) + ' =' + frac(esc(c.d[0]), esc(S.det)) + '= <b>' + esc(c.x[0]) + '</b></div>' + colQ(1);
+    } else if (s === 6) {
+      st = cap('Read the signs: every parameter (c1, NX1, NX3, d1, b2, λ, δ, …) is positive and the shock has the sign given.') + '<div class="sv-new">' + rowsH(false) + '</div>';
+    } else {
+      st = eqS() + '<div class="svline">det(A) =<span class="svfx"><b>' + esc(S.det) + '</b></span>' + sgc(SP.DETSIGN[sk]) + '</div>' + rowsH(true);
+    }
+    return h + '<div class="svst">' + st + '</div></div>';
+  }
+
+  // mode 'side' (beside the steps) or 'inline' (inside the open step: both drawing widths, CSS shows one)
+  function board(p, s, mode) {
+    if (!p || !p.vd) return '';
+    const k = p.vd.k;
+    return k === 'cr' ? crBoard(p, s) : k === 'excel' ? htExcel(p, s, mode) : k === 'ci' ? htCI(p, s, mode) : htOne(p, s, mode);
+  }
+  return { board, survive, terms, toks, signsOf, exoOf, shockOf };
 })();
 </script>
 <script>
@@ -2638,9 +3085,9 @@ const SP_RECIPE = {
 const SP_MORE = [["bigmac", "Big Mac index: PPP rate and over- or undervaluation", "P16"], ["rppp", "Relative PPP: the expected change in E", "P16"], ["ttest", "Regression t-test and interval, numbers only", "P14"], ["cip", "Covered interest arbitrage", "P14"], ["carry", "Carry trade under UIP", "P14"], ["cross", "Cross rates", "P14"],
   ["ricardo", "Ricardo: opportunity cost and comparative advantage", "TT"], ["krugman", "Krugman table: firms, output, average cost", "TT"], ["tariff", "Tariff welfare areas", "TP"], ["ccm", "Capacity-constrained model with numbers", "P15"], ["mult", "ISZZ–LMZZ multipliers with numbers", "P17"]];
 function spNew(m) { m = m || SPS.m; const v = SPS.v[m]; SPS.p[m] = m === "ht" ? SP.ht(v) : SP.cr(v); SPS.a[m] = {}; SPS.counted[m] = false; }
-function spStepHTML(st, i, n) {
+function spStepHTML(st, i, n, inl) {
   const a = SPS.a[SPS.m][i] || {}, done = !!a.done, q = st.q;
-  let h = `<div class="spstep${done ? (a.ok ? " ok" : " no") : " open"}"><p class="meta">Step ${i + 1} of ${n}</p><h4>${esc(st.h)}</h4><p>${st.ask}</p>`;
+  let h = `<div class="spstep${done ? (a.ok ? " ok" : " no") : " open"}"><p class="meta">Step ${i + 1} of ${n}</p><h4>${esc(st.h)}</h4><p>${st.ask}</p>${done ? "" : inl || ""}`;
   if (q && q.t === "c") h += `<div class="opts">${q.opts.map((o, j) => `<button class="opt${done ? (j === q.ans ? " right" : j === a.pick ? " wrong" : "") : ""}" type="button" data-spc="${i}:${j}"${done ? " disabled" : ""}><span class="k">${LET[j]}</span><span class="ot">${o}</span></button>`).join("")}</div>`;
   if (q && q.t === "n") h += `<div class="fields">${q.fields.map((fl, k) => `<div class="field${done && a.res ? (a.res[k] ? " right" : " wrong") : ""}"><label for="spn-${i}-${k}">${esc(fl.label)}</label><input class="inp" id="spn-${i}-${k}" data-spn="${i}:${k}" inputmode="decimal" autocomplete="off" value="${esc((a.vals || [])[k] || "")}"${done ? " disabled" : ""}><div class="note">${done ? (a.res && a.res[k] ? "✓ right" : "Answer: " + F(fl.ans)) : ""}</div></div>`).join("")}</div>` + (done ? "" : `<button class="btn" type="button" data-spcheck="${i}">Check</button> `);
   if (!done) h += `<button class="btn ghost" type="button" data-spshow="${i}">Show this step</button>`;
@@ -2658,10 +3105,14 @@ function renderSteps() {
   const p = SPS.p[SPS.m], A = SPS.a[SPS.m], n = p.steps.length, vars = SPS.m === "ht" ? SP.HT_VARIANTS : SP.CR_VARIANTS;
   let vis = 0; while (vis < n && A[vis] && A[vis].done) vis++;
   const all = vis >= n, right = Object.keys(A).filter(k => A[k].ok).length, pr = S.sp[SPS.m];
+  // the picture: beside the steps on wide screens (sticky), inside the open step on narrow ones
+  const board = typeof SV !== "undefined" ? SV.board(p, vis, "side") : "", inl = board ? `<div class="svb-in">${SV.board(p, vis, "inline")}</div>` : "";
   box.innerHTML = SP_RECIPE[SPS.m] + `<div class="row" style="margin-top:16px"><span class="meta">Practise</span>${vars.map(v => `<button class="chip" type="button" data-spv="${v[0]}" aria-pressed="${SPS.v[SPS.m] === v[0]}">${esc(v[1])}</button>`).join("")}</div>` +
     `<article class="card spcard"><div class="row" style="justify-content:space-between"><span class="meta">${esc(lab(p.unit))} · ${esc(p.title)}</span><span class="meta">${pr && pr.n ? pr.n + " done · " + Math.round(100 * pr.r / Math.max(1, pr.t)) + "% of steps right" : "Answer each step to open the next"}</span></div><p class="note">${esc(p.src)}</p><div class="sprompt">${p.prompt}</div>` +
-    p.steps.slice(0, Math.min(n, vis + 1)).map((st, i) => spStepHTML(st, i, n)).join("") +
-    (all ? `<div class="fb${right === n ? "" : " no"}"><b>${right} of ${n} steps right.</b> ${p.end}</div>${p.g ? `<p class="glab">See the same shock on the graph</p><div id="sp-g"></div>` : ""}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-spnew="1">New problem</button></div>` : "") + `</article>`;
+    `<div class="spgrid${board ? "" : " solo"}"><div class="spmain">` +
+    p.steps.slice(0, Math.min(n, vis + 1)).map((st, i) => spStepHTML(st, i, n, i === vis ? inl : "")).join("") +
+    (all ? `<div class="fb${right === n ? "" : " no"}"><b>${right} of ${n} steps right.</b> ${p.end}</div>${inl}${p.g ? `<p class="glab">See the same shock on the graph</p><div id="sp-g"></div>` : ""}<div class="row" style="margin-top:14px"><button class="btn" type="button" data-spnew="1">New problem</button></div>` : "") +
+    `</div>${board ? `<aside class="spside" aria-label="Picture of this problem">${board}</aside>` : ""}</div></article>`;
   if (all && p.g) { const el = document.getElementById("sp-g"); if (el) GR.mount(el, p.g[0], p.g[1]); }
 }
 function spDone(i, ok, extra) {
@@ -2674,7 +3125,7 @@ function spDone(i, ok, extra) {
     S.sp[SPS.m] = {n: c.n + 1, r: c.r + r, t: c.t + n}; save();
   }
   renderSteps();
-  const nx = document.querySelector("#sp-body .spstep.open") || document.querySelector("#sp-body .spcard > .fb");
+  const nx = document.querySelector("#sp-body .spstep.open") || document.querySelector("#sp-body .spmain > .fb");
   if (nx && nx.scrollIntoView) nx.scrollIntoView({block: "nearest"});
 }
 const spVal = v => parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".").replace(/[−–]/g, "-"));
